@@ -11,6 +11,12 @@ const create = async (product: ProductInputtableTypes): Promise<Omit<Product, 'o
   return { id: createdProduct.dataValues.id, name: createdProduct.dataValues.name, price: createdProduct.dataValues.price };
 }
 
+const getAll = async (): Promise<Product[]> => {
+  const productsList = await ProductModel.findAll() as unknown as Product[];
+  return productsList;
+}
+
 export default {
-    create
+    create,
+    getAll
 }
