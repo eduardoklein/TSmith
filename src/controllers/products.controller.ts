@@ -7,8 +7,8 @@ const create:RequestHandler = async (req, res): Promise<Response> => {
 }
 
 const getAll:RequestHandler = async (_req, res): Promise<Response> => {
-    const productsList = await productsService.getAll();
-    return res.status(200).json(productsList);
+    const responseObject = await productsService.getAll();
+    return res.status(responseObject.status).json(responseObject.data);
 };
 
 export default {

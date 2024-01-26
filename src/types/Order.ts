@@ -1,9 +1,15 @@
 export type Order = {
   id: number;
   userId: number;
-  productId?: ProductId[];
+  productIds?: ProductId[];
 };
 
 export type ProductId = {
   id: number;
 };
+
+export type OrderRes = {
+    id: number,
+    userId: number,
+    productIds?: number[];
+}
