@@ -9,8 +9,9 @@ const login = async (req: Request, res: Response) => {
   try {
     const token = await loginService.login(username, password, res);
     return res.status(200).json({ token });
-  } catch (err: any) {
-    return res.status(401).json({ message: err.message });
+  } catch (err: unknown) {
+    const { message } = err as Error;
+    return res.status(401).json({ message });
   }
 };
 
