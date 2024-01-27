@@ -9,13 +9,7 @@ export type ProductId = {
 };
 
 export type OrderRes = {
-    id: number,
-    userId: number,
-    productIds?: number[];
-}
-
-export type orderCreated = {
-  id?: number,
+  id: number,
   userId: number,
-  productIds: number[]
+  productIds?: number[];
 };

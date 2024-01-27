@@ -1,21 +1,19 @@
-import { Response, Request } from "express";
-import loginService from "../services/login.service";
-
+import { Response, Request } from 'express';
+import loginService from '../services/login.service';
 
 const login = async (req: Request, res: Response) => {
   const { username, password } = req.body;
   if (!username || !password) {
-    return res.status(400).json({ message: "\"username\" and \"password\" are required" });
-  };
+    return res.status(400).json({ message: '"username" and "password" are required' });
+  }
   try {
     const token = await loginService.login(username, password, res);
-    return res.status(200).json({ token: token });
+    return res.status(200).json({ token });
+  } catch (err: any) {
+    return res.status(401).json({ message: err.message });
   }
-    catch (err: any) {
-        return res.status(401).json({ message: err.message })
-    }
 };
 
 export default {
-    login
-}
+  login,
+};

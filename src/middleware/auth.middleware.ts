@@ -1,14 +1,14 @@
-import { RequestHandler } from "express";
+import { RequestHandler } from 'express';
 import * as jwt from 'jsonwebtoken';
 
 const secret = process.env.JWT_SECRET ?? 'secret';
 
-function extractToken(bearerToken: string) {
-    return bearerToken.split(' ')[1];
-  }
+function extractToken(bearerToken: string): string {
+  return bearerToken.split(' ')[1];
+}
 
 const authentication: RequestHandler = async (req, res, next) => {
-    const bearerToken = req.header('Authorization');
+  const bearerToken = req.header('Authorization');
   if (!bearerToken) {
     return res.status(401).json({ message: 'Token not found' });
   }
@@ -22,5 +22,5 @@ const authentication: RequestHandler = async (req, res, next) => {
 };
 
 export default {
-    authentication
-}
+  authentication,
+};
