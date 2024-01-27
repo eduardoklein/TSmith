@@ -1,4 +1,4 @@
-import { RequestHandler, Request, Response } from "express";
+import { RequestHandler, Response } from "express";
 import productsService from "../services/products.service";
 
 const create:RequestHandler = async (req, res): Promise<Response> => {
