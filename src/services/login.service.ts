@@ -5,7 +5,7 @@ import * as jwt from 'jsonwebtoken';
 
 const secret = process.env.JWT_SECRET ?? 'secret';
 
-const login = async (username: string, password: string, res: Response) => {
+const login = async (username: string, password: string, _res: Response) => {
     const user = await UserModel.findOne({ where: { username } });
     if(!user) {
         throw new Error('Username or password invalid');
@@ -21,6 +21,7 @@ const login = async (username: string, password: string, res: Response) => {
       }, secret, {
         expiresIn: '1h',
       });
+      console.log(token);
       return token;
 };
 

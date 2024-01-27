@@ -1,8 +1,12 @@
 import { Router } from 'express';
-import OrdersController from '../controllers/orders.controller'
+import ordersController from '../controllers/orders.controller';
+import jwtMiddleware from '../middleware/auth.middleware'
+import ordersMiddleware from '../middleware/orders.middleware';
 
 const ordersRoutes = Router();
 
-ordersRoutes.get('/', OrdersController.getAll)
+ordersRoutes.get('/', ordersController.getAll)
+
+ordersRoutes.post('/', jwtMiddleware.authentication, ordersMiddleware.validateFields, ordersController.create)
 
 export default ordersRoutes;

@@ -13,3 +13,9 @@ export type OrderRes = {
     userId: number,
     productIds?: number[];
 }
+
+export type orderCreated = {
+  id?: number,
+  userId: number,
+  productIds: number[]
+};

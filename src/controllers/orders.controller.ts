@@ -6,6 +6,13 @@ const getAll:RequestHandler = async (_req, res): Promise<Response> => {
     return res.status(responseObject.status).json(responseObject.data);
 };
 
+const create:RequestHandler = async (req, res) => {
+  const { productIds, userId } = req.body;
+  await ordersService.create(productIds, userId)
+  res.status(201).json({ userId, productIds })
+};
+
 export default {
-    getAll
+    getAll,
+    create
 }
